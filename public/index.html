@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Northwind Products</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background: #008cba;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h2>Northwind Products (From Node.js Proxy)</h2>
+    <button onclick="loadProducts()">Load Products</button>
+
+    <table id="dataTable">
+        <thead>
+            <tr>
+                <th>ProductID</th>
+                <th>Product Name</th>
+                <th>Quantity Per Unit</th>
+                <th>Unit Price</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        function loadProducts() {
+            fetch("/products")
+                .then(res => res.json())
+                .then(data => {
+                    let rows = "";
+                    data.forEach(item => {
+                        rows += `
+                          <tr>
+                            <td>${item.ProductID}</td>
+                            <td>${item.ProductName}</td>
+                            <td>${item.QuantityPerUnit}</td>
+                            <td>${item.UnitPrice}</td>
+                          </tr>
+                        `;
+                    });
+                    document.querySelector("#dataTable tbody").innerHTML = rows;
+                });
+        }
+    </script>
+</body>
+</html>
